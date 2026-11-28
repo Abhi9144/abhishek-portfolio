@@ -12,6 +12,7 @@ abhishek-portfolio/
 │   ├── js/data.js
 │   ├── js/app.js
 │   └── images/
+│       ├── profile.jpg
 │       ├── gallery/
 │       └── backgrounds/
 ├── docs/deployment-guide.md
@@ -26,7 +27,7 @@ abhishek-portfolio/
 2. Update your name, college, branch, bio, links, skills, projects and journey.
 3. Save the file and refresh the website.
 
-The current uploaded version contains some photos embedded as base64 data in `data.js`. For future photos, place image files inside `assets/images/` and use relative paths such as `assets/images/profile.jpg` in the relevant data entries.
+All photos live as normal image files: gallery photos in `assets/images/gallery/`, slideshow backgrounds in `assets/images/backgrounds/` and the profile picture at `assets/images/profile.jpg`. `data.js` only stores their paths (for example `assets/images/gallery/full-moon.jpg`), so do not delete an image that `data.js` still points to.
 
 ## Preview locally
 
