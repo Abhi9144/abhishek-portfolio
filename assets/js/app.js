@@ -33,7 +33,7 @@ app.innerHTML='<nav><a href="#about">About</a><a href="#skills">Skills</a><a hre
 '<div id="gDrawer" class="photo-drawer"><h3 class="sub">📷 Clicked by me</h3><div class="photo-grid">'+photoCards(D.photographs,"photographs")+'</div><h3 class="sub">🙂 Me</h3><div class="photo-grid">'+photoCards(D.myphotos,"myphotos")+'</div></div>'+
 '</section>'+
 '<section id="journey" class="rv"><h2>My journey</h2><div class="glass about"><div class="tl">'+D.journey.map(function(j){return '<div><small>'+e(j[0])+'</small><br><b style="color:var(--text)">'+e(j[1])+'</b><p>'+e(j[2])+'</p></div>'}).join("")+'</div></div></section>'+
-'<section id="contact" class="rv"><h2>Let’s connect</h2><div class="contact"><a class="glass" href="mailto:'+e(D.email)+'"><small>✉️ Email</small>'+e(D.email)+'</a><a class="glass" href="'+e(D.linkedin)+'" target="_blank" rel="noopener"><small>💼 LinkedIn</small>'+e(D.name)+'</a></div></section>'+
+'<section id="contact" class="rv"><h2>Let’s connect</h2><div class="contact"><a class="glass" href="mailto:'+e(D.email)+'"><small>✉️ Email</small>'+e(D.email)+'</a><a class="glass" href="'+e(D.linkedin)+'" target="_blank" rel="noopener"><small>💼 LinkedIn</small>'+e(D.name)+'</a><a class="glass" href="https://github.com/Abhi9144" target="_blank" rel="noopener"><small>💻 GitHub</small>Abhi9144</a></div></section>'+
 '<footer>Made with ❤️ by '+e(D.name)+'</footer>';
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"});io.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
