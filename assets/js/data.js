@@ -13,7 +13,8 @@ window.PORTFOLIO_DATA = {
     "Machine Learning",
     "Python & Coding",
     "Volleyball 🏐",
-    "Photography 📸"
+    "Photography 📸",
+    "Music 🎵"
   ],
   "loves": [
     [
