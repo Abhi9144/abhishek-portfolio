@@ -150,7 +150,7 @@ window.PORTFOLIO_DATA = {
   ],
   "syncUrl": "https://api.jsonbin.io/v3/b/66184ffae41b4d34e4e207ab",
   "syncKey": "",
-  "photo": "assets/images/profile.jpg",
+  "photo": "assets/images/profile/profile.jpg",
   "myphotos": [
     [
       "Portrait Study",
