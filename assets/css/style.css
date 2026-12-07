@@ -132,3 +132,50 @@ body.noblob .blob{display:none}
 .tl>div{transition:transform .25s}.tl>div:hover{transform:translateX(8px)}.chip{transition:transform .2s}.chip:hover{transform:translateY(-3px) scale(1.06)}
 h3.sub{margin:22px 0 10px;font-size:1.05rem}
 .panel select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}.panel input[type=checkbox]{width:auto;margin-right:8px}
+.gallery-lock {
+  max-width: 460px;
+  margin: 20px auto;
+  padding: 35px 25px;
+  text-align: center;
+}
+
+.lock-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.gallery-lock h3 {
+  margin: 8px 0;
+  font-size: 1.4rem;
+}
+
+.gallery-lock p {
+  color: var(--muted);
+}
+
+.gallery-unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gallery-unlock-form input {
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+}
+
+.gallery-unlock-form button {
+  justify-content: center;
+  border: none;
+}
+
+.gallery-error {
+  color: #ff6b6b !important;
+  font-size: .9rem;
+}
