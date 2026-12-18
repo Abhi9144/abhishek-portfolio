@@ -48,28 +48,33 @@ footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:
  </form>
 </section>
 <script>
-(async()=>{
+document.addEventListener("DOMContentLoaded",()=>{
  const emailAllowed="systemsabhishek@gmail.com";
  const passwordDigest="8efb0824eb41cc26b86c3ed32fc63915ad109c452b75621f0b0759927a8fce12";
  const screen=document.getElementById("loginScreen");
- const app=document.querySelector("main.wrap");
+ const app=document.getElementById("adminApp");
  const form=document.getElementById("adminLogin");
  const error=document.getElementById("loginError");
- const showApp=()=>{screen.hidden=true;app.hidden=false;};
+ // Always require login whenever this page is opened or refreshed.
  app.hidden=true;
- if(sessionStorage.getItem("ay-admin-session")==="open") showApp();
+ screen.hidden=false;
+ sessionStorage.removeItem("ay-admin-session");
  form.addEventListener("submit",async event=>{
-  event.preventDefault();error.textContent="";
+  event.preventDefault();
+  error.textContent="";
   const email=document.getElementById("adminEmail").value.trim().toLowerCase();
   const password=document.getElementById("adminPassword").value;
-  const bytes=new TextEncoder().encode(password);
-  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
   const actual=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
   if(email===emailAllowed && actual===passwordDigest){
-   sessionStorage.setItem("ay-admin-session","open");showApp();
-  }else{error.textContent="Email or password is incorrect.";document.getElementById("adminPassword").value="";}
+   screen.hidden=true;
+   app.hidden=false;
+  }else{
+   error.textContent="Email or password is incorrect.";
+   document.getElementById("adminPassword").value="";
+  }
  });
-})();
+});
 </script><main class="wrap" id="adminApp">
 <header><a class="brand" href="../"><img src="../assets/images/branding/favicon.jpeg" alt="AY logo"><span><strong>AY / ADMIN</strong><br><small class="muted">Portfolio control room</small></span></a><span class="pill">GitHub-backed</span></header>
 <section><div class="kicker">Private workspace · Abhishek Yadav</div><h1>Manage your<br><span>digital presence.</span></h1><p class="lead">A central place to manage portfolio media, edit every part of the website source, and review published changes. Your repository remains the source of truth.</p></section>
