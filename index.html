@@ -1649,13 +1649,19 @@ a { text-decoration: none; }
   const passwordInput = document.getElementById('gallery-password');
   const errorMessage = document.getElementById('gallery-error');
   const galleryHash = '0d003aa56d9ee0153a6d9ab03f2ea64cf34930b54a546bec38fc5f591048c61f';
+  // Always start with the photography gallery locked on every page load/reload.
+  const lockGallery = () => {
+    gallery?.classList.add('is-locked');
+    gallery?.parentElement?.classList.remove('is-unlocked');
+    if (lockPanel) lockPanel.hidden = false;
+    if (passwordInput) passwordInput.value = '';
+  };
   const unlockGallery = () => {
     gallery?.classList.remove('is-locked');
     gallery?.parentElement?.classList.add('is-unlocked');
     if (lockPanel) lockPanel.hidden = true;
-    try { sessionStorage.setItem('photography-unlocked', 'yes'); } catch (_) {}
   };
-  try { if (sessionStorage.getItem('photography-unlocked') === 'yes') unlockGallery(); } catch (_) {}
+  lockGallery();
   unlockForm?.addEventListener('submit', async event => {
     event.preventDefault();
     const value = passwordInput?.value || '';
