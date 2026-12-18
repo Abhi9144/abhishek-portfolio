@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080910">
+<title>AY Code Advisor</title>
+<link rel="icon" href="../assets/images/branding/favicon.jpeg">
+<style>
+:root{color-scheme:dark;--bg:#080910;--panel:#11131e;--line:#292b3c;--muted:#999caf;--white:#f6f7ff;--cyan:#8deaff;--violet:#a88bff;--pink:#f39bd8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28305c 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto;padding:26px 0 70px;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:64px}.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;font-weight:700}.brand img{width:38px;height:38px;border-radius:12px;object-fit:cover}.back{color:#c6c9db;text-decoration:none;font-size:13px;border:1px solid var(--line);padding:9px 13px;border-radius:30px;background:#ffffff06}
+.hero{text-align:center;max-width:760px;margin:0 auto 35px}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:9px}.dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px var(--cyan);animation:pulse 1.8s infinite}
+h1{font-size:clamp(42px,8vw,76px);line-height:.99;letter-spacing:-.065em;margin:20px 0 16px;font-weight:650}.gradient{background:linear-gradient(100deg,#fff 5%,#a8eaff 40%,#b5a1ff 72%,#f5a6dc);background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;max-width:590px;margin:auto}
+.orbit{width:112px;height:112px;margin:0 auto 22px;position:relative;display:grid;place-items:center}.orb{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0,#a9f2ff 12%,#8c7bff 48%,#34245f 78%);box-shadow:0 0 35px #8e8aff80,0 0 90px #6ddfff38;animation:float 4s ease-in-out infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:5px;border:1px solid #a4a8ff55;border-radius:50%;animation:spin 12s linear infinite}.orbit:after{inset:-3px;border-color:#8deaff44;transform:rotateX(68deg);animation:spin 9s linear infinite reverse}
+.panel{border:1px solid #45445f88;background:linear-gradient(145deg,#171927eF,#0e1019f2);border-radius:25px;padding:24px;box-shadow:0 28px 100px #0008, inset 0 1px #ffffff0d;backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#8deaff0a,transparent 35%,#b58bff0b)}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px;position:relative}.panel-head strong{font-size:14px}.status{font-size:11px;color:#f2d59b;border:1px solid #806b3e66;background:#5a48251f;padding:6px 10px;border-radius:30px}
+textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #3b3e53;border-radius:17px;background:#090b13;color:var(--white);padding:18px;font:15px/1.6 inherit;outline:none;position:relative}textarea:focus{border-color:#9f9bff;box-shadow:0 0 0 3px #9f9bff18}textarea::placeholder{color:#6e7288}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.chip{border:1px solid #34374b;background:#ffffff06;color:#c8cbe0;border-radius:30px;padding:8px 12px;font:12px inherit;cursor:pointer;transition:.2s}.chip:hover{border-color:#a4a0ff;color:#fff;transform:translateY(-2px)}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hint{color:#81869d;font-size:12px}.primary{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(105deg,#73dff3,#a18aff 58%,#e99bd5);color:#0a0b12;font-weight:750;font-size:13px;cursor:pointer;box-shadow:0 8px 28px #9b8bff33;transition:.2s}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px #9b8bff55}
+.info{margin-top:18px;border:1px solid #33364a;border-radius:16px;padding:15px 17px;color:#a7abc0;font-size:12px;background:#ffffff04}.info strong{color:#e5e7f6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.feature{border:1px solid #292c3d;background:#ffffff04;border-radius:16px;padding:17px}.feature .ico{font-size:18px;color:var(--cyan)}.feature strong{display:block;font-size:13px;margin:8px 0 4px}.feature p{margin:0;color:var(--muted);font-size:12px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;color:#777c91;font-size:11px}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--cyan)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-7px) scale(1.04)}}
+@media(max-width:650px){nav{margin-bottom:45px}.panel{padding:16px;border-radius:20px}.features{grid-template-columns:1fr}.actions{align-items:stretch}.primary{width:100%}.hint{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<nav><a class="brand" href="../"><img src="../assets/images/branding/favicon.jpeg" alt="AY"> <span>AY <span style="color:#9ba2bc">/ CODE ADVISOR</span></span></a><a class="back" href="./">← Admin dashboard</a></nav>
+<section class="hero"><div class="orbit"><div class="orb"></div></div><div class="eyebrow"><span class="dot"></span> YOUR WEBSITE, UNDERSTOOD</div><h1>Ideas in.<br><span class="gradient">Better code out.</span></h1><p class="sub">Describe the change you have in mind. Get a clear explanation of which files to edit, what to change, and why — without hunting through code.</p></section>
+<section class="panel">
+ <div class="panel-head"><strong>What would you like to change?</strong><span class="status">AI connection required</span></div>
+ <textarea id="prompt" placeholder="Example: Make the photography gallery open with a smoother transition and reduce the image size on mobile..."></textarea>
+ <div class="examples"><button class="chip" data-prompt="Make the photography gallery smaller on mobile without changing desktop layout.">Improve mobile gallery</button><button class="chip" data-prompt="Change the navigation menu animation to feel smoother and more premium.">Smooth navigation</button><button class="chip" data-prompt="Add a new project card with title, description, image and GitHub link.">Add a project</button></div>
+ <div class="actions"><span class="hint">Suggestions only · Your live website will not be changed.</span><button class="primary" id="analyze">Prepare my code analysis ↗</button></div>
+ <div class="info"><strong>Setup status:</strong> This is the designed advisor interface. To analyse real prompts with AI, it still needs a private backend and an AI provider connection. No API key is stored in this public GitHub Pages site.</div>
+</section>
+<section class="features">
+ <article class="feature"><div class="ico">⌕</div><strong>Find the right files</strong><p>Identify likely HTML, CSS, JavaScript or data files involved.</p></article>
+ <article class="feature"><div class="ico">⌘</div><strong>Explain the changes</strong><p>Understand what to edit, where to edit it and why.</p></article>
+ <article class="feature"><div class="ico">◇</div><strong>Review before applying</strong><p>Keep control. Suggestions never modify the live site automatically.</p></article>
+</section>
+<footer><span>AY Code Advisor · Experimental workspace</span><span>Built for Abhishek's portfolio</span></footer>
+</div>
+<script>
+const promptBox=document.getElementById("prompt");
+document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>{promptBox.value=button.dataset.prompt;promptBox.focus()}));
+document.getElementById("analyze").addEventListener("click",()=>{
+ if(!promptBox.value.trim()){promptBox.focus();promptBox.placeholder="Write what you want to change first...";return}
+ alert("The advisor interface is ready. AI analysis will become available after a private backend and AI provider are connected. Your website has not been changed.");
+});
+</script></body></html>
