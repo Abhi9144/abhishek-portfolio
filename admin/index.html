@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>AY Admin — Portfolio Control Room</title>
+<link rel="icon" type="image/jpeg" href="../assets/images/branding/favicon.jpeg">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#14141d;--line:#2c2b38;--muted:#a5a4b4;--text:#f7f5fb;--pink:#f052b0;--violet:#9b72ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#251631 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto;padding:34px 0 64px}a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:54px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:cover;border-radius:13px}.muted{color:var(--muted)}.pill{border:1px solid #42345b;background:#1b1527;color:#e0d2ff;padding:7px 11px;border-radius:30px;font-size:12px}
+.kicker{color:#c8a9ff;text-transform:uppercase;letter-spacing:.18em;font-size:11px}h1{font-size:clamp(36px,7vw,62px);line-height:1.03;letter-spacing:-.05em;margin:13px 0}h1 span{background:linear-gradient(90deg,var(--violet),var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{max-width:690px;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:32px}
+.card{min-height:180px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#191923,#111118);display:flex;flex-direction:column;align-items:flex-start;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#7855a9}
+.icon{width:42px;height:42px;border-radius:13px;background:#271b39;display:grid;place-items:center;color:#e0c9ff;font-size:20px;margin-bottom:15px}.card h2{font-size:18px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 16px}.go{margin-top:auto;color:#e6cfff;font-weight:650;font-size:13px}.go b{color:var(--pink);padding-left:5px}
+.note{border:1px solid #393345;background:#15131b;color:var(--muted);border-radius:15px;padding:17px 19px;margin-top:18px;font-size:13px}.note strong{color:var(--text)}
+footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding-top:22px}header{margin-bottom:38px}.card{min-height:160px}}
+</style></head>
+<body><main class="wrap">
+<header><a class="brand" href="../"><img src="../assets/images/branding/favicon.jpeg" alt="AY logo"><span><strong>AY / ADMIN</strong><br><small class="muted">Portfolio control room</small></span></a><span class="pill">GitHub-backed</span></header>
+<section><div class="kicker">Private workspace · Abhishek Yadav</div><h1>Manage your<br><span>digital presence.</span></h1><p class="lead">A central place to manage portfolio media, edit every part of the website source, and review published changes. Your repository remains the source of truth.</p></section>
+<section class="grid" aria-label="Admin tools">
+<a class="card" href="https://app.pagescms.org/github/Abhi9144/abhishek-portfolio" target="_blank" rel="noopener"><div class="icon">✦</div><h2>Content & media manager</h2><p>Sign in with GitHub and manage the configured image libraries: gallery, backgrounds, profile and branding.</p><div class="go">Open Pages CMS <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/edit/main/index.html" target="_blank" rel="noopener"><div class="icon">⌘</div><h2>Layout, animations & design</h2><p>Edit the main website HTML, including section structure, layout, animations, typography and embedded styles.</p><div class="go">Edit website source <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/edit/main/assets/data/portfolio.js" target="_blank" rel="noopener"><div class="icon">✎</div><h2>Portfolio information</h2><p>Edit profile details, skills, projects, journey, links and photo titles in the existing data file.</p><div class="go">Edit portfolio data <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/tree/main/assets/images" target="_blank" rel="noopener"><div class="icon">▧</div><h2>Photos & website assets</h2><p>Browse and manage gallery photos, personal photos, backgrounds, profile image and AY branding.</p><div class="go">Browse image assets <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/edit/main/assets/css/style.css" target="_blank" rel="noopener"><div class="icon">◈</div><h2>Styles & visual system</h2><p>Edit the shared stylesheet for colors, responsive rules, typography and component styling where used.</p><div class="go">Edit CSS <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/edit/main/assets/js/app.js" target="_blank" rel="noopener"><div class="icon">⌘</div><h2>Interactions & behavior</h2><p>Edit site JavaScript for interactions and functionality. Review changes carefully before committing.</p><div class="go">Edit JavaScript <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio/commits/main" target="_blank" rel="noopener"><div class="icon">↶</div><h2>Version history & restore</h2><p>Review commits, inspect previous versions and revert an unwanted change through GitHub.</p><div class="go">View commit history <b>↗</b></div></a>
+<a class="card" href="https://github.com/Abhi9144/abhishek-portfolio" target="_blank" rel="noopener"><div class="icon">⌁</div><h2>Full repository access</h2><p>Open the repository to manage any file, configuration or folder not covered by the shortcuts above.</p><div class="go">Open GitHub repository <b>↗</b></div></a>
+</section>
+<aside class="note"><strong>First-time setup:</strong> Open Content & media manager, sign in using the GitHub account that owns this repository, and authorize Pages CMS for <strong>Abhi9144/abhishek-portfolio</strong>. It will ask you to install/authorize its GitHub App. Never paste a GitHub password or personal access token into this admin page.</aside>
+<aside class="note"><strong>How publishing works:</strong> Saving creates a Git commit. GitHub Pages then publishes the change after its deployment finishes, so updates are not instant. Use commit history to review or revert changes. The current live design and existing gallery files are being kept in place.</aside>
+<footer><span>AY Portfolio Admin · GitHub-backed workspace</span><a href="../">← Return to portfolio</a></footer>
+</main></body></html>
