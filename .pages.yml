@@ -1,0 +1,28 @@
+media:
+  - name: gallery
+    label: Gallery photos
+    input: assets/images/gallery
+    output: assets/images/gallery
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+  - name: backgrounds
+    label: Background images
+    input: assets/images/backgrounds
+    output: assets/images/backgrounds
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+  - name: profile
+    label: Profile image
+    input: assets/images/profile
+    output: assets/images/profile
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: branding
+    label: Branding and favicon
+    input: assets/images/branding
+    output: assets/images/branding
+    extensions: [jpg, jpeg, png, webp, ico, svg]
+    rename: safe
+settings:
+  content:
+    merge: true
