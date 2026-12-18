@@ -18,7 +18,59 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;ma
 footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:30px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding-top:22px}header{margin-bottom:38px}.card{min-height:160px}}
 </style></head>
-<body><main class="wrap">
+<body>
+<style>
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#251631 0,transparent 48%),#09090d}
+.login-card{width:min(420px,100%);padding:30px;border:1px solid #343040;border-radius:22px;background:linear-gradient(145deg,#191923,#111118);box-shadow:0 24px 80px #0008}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.login-brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.login-card h1{font-size:30px;letter-spacing:-.04em;margin:8px 0}.login-card p{color:#a5a4b4;font-size:14px}
+.login-card label{display:block;margin:17px 0 7px;font-size:13px;color:#d9d6e2}
+.login-card input{width:100%;padding:13px 14px;border:1px solid #393545;border-radius:11px;background:#0d0c13;color:#fff;font:inherit;outline:none}
+.login-card input:focus{border-color:#a779ff;box-shadow:0 0 0 3px #9b72ff22}
+.login-card button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:11px;background:linear-gradient(90deg,#8d65e8,#e653aa);color:white;font:700 14px inherit;cursor:pointer}
+.login-error{min-height:20px;color:#ff8d9d;font-size:12px;margin-top:12px}
+.login-foot{font-size:11px!important;color:#777485!important;margin-top:22px}
+#adminApp[hidden],#loginScreen[hidden]{display:none!important}
+</style>
+<section class="login-screen" id="loginScreen">
+ <form class="login-card" id="adminLogin" autocomplete="on">
+  <a class="login-brand" href="../"><img src="../assets/images/branding/favicon.jpeg" alt="AY logo"><span><strong>AY / ADMIN</strong><br><small class="muted">Private workspace</small></span></a>
+  <div class="kicker">Portfolio control room</div>
+  <h1>Welcome back.</h1>
+  <p>Sign in to manage your portfolio website.</p>
+  <label for="adminEmail">Email address</label>
+  <input id="adminEmail" name="email" type="email" value="systemsabhishek@gmail.com" autocomplete="username" required>
+  <label for="adminPassword">Password</label>
+  <input id="adminPassword" name="password" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+  <button type="submit">Login to dashboard</button>
+  <div class="login-error" id="loginError" role="status" aria-live="polite"></div>
+  <p class="login-foot">Personal portfolio access · Return to <a href="../" style="color:#d9baff">website</a></p>
+ </form>
+</section>
+<script>
+(async()=>{
+ const emailAllowed="systemsabhishek@gmail.com";
+ const passwordDigest="8efb0824eb41cc26b86c3ed32fc63915ad109c452b75621f0b0759927a8fce12";
+ const screen=document.getElementById("loginScreen");
+ const app=document.querySelector("main.wrap");
+ const form=document.getElementById("adminLogin");
+ const error=document.getElementById("loginError");
+ const showApp=()=>{screen.hidden=true;app.hidden=false;};
+ app.hidden=true;
+ if(sessionStorage.getItem("ay-admin-session")==="open") showApp();
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();error.textContent="";
+  const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+  const password=document.getElementById("adminPassword").value;
+  const bytes=new TextEncoder().encode(password);
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  const actual=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(email===emailAllowed && actual===passwordDigest){
+   sessionStorage.setItem("ay-admin-session","open");showApp();
+  }else{error.textContent="Email or password is incorrect.";document.getElementById("adminPassword").value="";}
+ });
+})();
+</script><main class="wrap" id="adminApp">
 <header><a class="brand" href="../"><img src="../assets/images/branding/favicon.jpeg" alt="AY logo"><span><strong>AY / ADMIN</strong><br><small class="muted">Portfolio control room</small></span></a><span class="pill">GitHub-backed</span></header>
 <section><div class="kicker">Private workspace · Abhishek Yadav</div><h1>Manage your<br><span>digital presence.</span></h1><p class="lead">A central place to manage portfolio media, edit every part of the website source, and review published changes. Your repository remains the source of truth.</p></section>
 <section class="grid" aria-label="Admin tools">
