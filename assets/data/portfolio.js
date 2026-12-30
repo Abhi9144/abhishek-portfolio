@@ -146,6 +146,24 @@ window.PORTFOLIO_DATA = {
       "Sun breaking through scattered clouds",
       "assets/images/gallery/campus-skies.jpg",
       "Campus"
+    ],
+    [
+      "Hawa Mahal, Jaipur",
+      "The pink sandstone facade up close",
+      "assets/images/gallery/hawa-mahal-jaipur.jpg",
+      "Architecture"
+    ],
+    [
+      "White Heritage Detail",
+      "Carved white arches and fine latticework",
+      "assets/images/gallery/intricate-white-heritage-architecture.jpg",
+      "Architecture"
+    ],
+    [
+      "Shahnama Manuscript",
+      "A page from the Book of Kings, under glass",
+      "assets/images/gallery/shahnama-manuscript.jpg",
+      "Heritage"
     ]
   ],
   "syncUrl": "https://api.jsonbin.io/v3/b/66184ffae41b4d34e4e207ab",
@@ -217,6 +235,36 @@ window.PORTFOLIO_DATA = {
       "Standing tall in a glowing arched wall",
       "assets/images/gallery/me-arch-of-light.jpg",
       "Portrait"
+    ],
+    [
+      "Festive Tree",
+      "By the Christmas tree in a heritage courtyard",
+      "assets/images/gallery/festive-tree-portrait.jpg",
+      "Portrait"
+    ],
+    [
+      "Hawa Mahal Front",
+      "In front of the Palace of Winds, Jaipur",
+      "assets/images/gallery/hawa-mahal-full-portrait.jpg",
+      "Travel"
+    ],
+    [
+      "Hawa Mahal Steps",
+      "Walking down towards the Hawa Mahal",
+      "assets/images/gallery/hawa-mahal-travel-portrait.jpg",
+      "Travel"
+    ],
+    [
+      "Heritage Archway",
+      "A quiet moment under a painted archway",
+      "assets/images/gallery/heritage-archway-portrait.jpg",
+      "Portrait"
+    ],
+    [
+      "Jaipur Street",
+      "A street corner in the Pink City",
+      "assets/images/gallery/jaipur-street-portrait.jpg",
+      "Street"
     ]
   ],
   "bgphotos": [
